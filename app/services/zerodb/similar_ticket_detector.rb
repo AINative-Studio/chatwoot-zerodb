@@ -174,10 +174,11 @@ module Zerodb
     # @param limit [Integer] Maximum results to return
     # @return [Array<Hash>] Processed results with conversations and scores
     def process_search_results(search_response, current_conversation, limit)
-      return [] unless search_response && search_response['results']
+      results = search_response && (search_response['vectors'] || search_response['results'])
+      return [] unless results
 
       # Extract results, excluding the current conversation
-      similar_results = search_response['results'].reject do |result|
+      similar_results = results.reject do |result|
         result.dig('metadata', 'conversation_id') == current_conversation.id
       end.take(limit)
 

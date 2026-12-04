@@ -43,7 +43,7 @@ RSpec.describe 'Canned Response Suggestions API', type: :request do
       context 'when suggestions are found' do
         let(:search_results) do
           {
-            'results' => [
+            'vectors' => [
               {
                 'id' => "canned_response_#{account.id}_#{canned_response_1.id}",
                 'score' => 0.92,
@@ -65,7 +65,7 @@ RSpec.describe 'Canned Response Suggestions API', type: :request do
                 }
               }
             ],
-            'count' => 2
+            'total_count' => 2
           }
         end
 
@@ -152,7 +152,7 @@ RSpec.describe 'Canned Response Suggestions API', type: :request do
             .to_return(status: 200, body: { embedding: query_vector }.to_json)
 
           stub_request(:post, "#{api_url}#{search_endpoint}")
-            .to_return(status: 200, body: { results: [], count: 0 }.to_json)
+            .to_return(status: 200, body: { vectors: [], total_count: 0 }.to_json)
         end
 
         it 'returns empty suggestions array' do
@@ -414,7 +414,7 @@ RSpec.describe 'Canned Response Suggestions API', type: :request do
         .to_return(status: 200, body: { embedding: query_vector }.to_json)
 
       stub_request(:post, "#{api_url}#{search_endpoint}")
-        .to_return(status: 200, body: { results: [], count: 0 }.to_json)
+        .to_return(status: 200, body: { vectors: [], total_count: 0 }.to_json)
     end
 
     it 'responds within acceptable time' do
