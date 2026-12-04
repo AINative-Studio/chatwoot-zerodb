@@ -170,7 +170,7 @@ module Zerodb
     # @param search_results [Hash] Raw search results from ZeroDB
     # @return [Array<CannedResponse>] Array of CannedResponse objects sorted by similarity
     def hydrate_canned_responses(search_results)
-      results = search_results['results'] || []
+      results = search_results['vectors'] || search_results['results'] || []
       return [] if results.empty?
 
       # Extract canned response IDs from metadata
