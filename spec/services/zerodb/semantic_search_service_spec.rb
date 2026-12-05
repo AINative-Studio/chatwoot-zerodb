@@ -228,7 +228,7 @@ RSpec.describe Zerodb::SemanticSearchService do
   describe '#search' do
     let(:search_results) do
       {
-        'results' => [
+        'vectors' => [
           {
             'metadata' => {
               'conversation_id' => conversation.id,
@@ -296,7 +296,7 @@ RSpec.describe Zerodb::SemanticSearchService do
       it 'preserves search result order' do
         conversation2 = create(:conversation, account: account, inbox: inbox, contact: contact)
         ordered_results = {
-          'results' => [
+          'vectors' => [
             { 'metadata' => { 'conversation_id' => conversation2.id }, 'score' => 0.95 },
             { 'metadata' => { 'conversation_id' => conversation.id }, 'score' => 0.85 }
           ]
@@ -376,7 +376,7 @@ RSpec.describe Zerodb::SemanticSearchService do
     context 'when no results found' do
       before do
         stub_request(:post, %r{vectors/search})
-          .to_return(status: 200, body: { 'results' => [] }.to_json)
+          .to_return(status: 200, body: { 'vectors' => [] }.to_json)
       end
 
       it 'returns empty array' do
@@ -407,7 +407,7 @@ RSpec.describe Zerodb::SemanticSearchService do
       before do
         # Mock results containing conversation from different account
         mixed_results = {
-          'results' => [
+          'vectors' => [
             { 'metadata' => { 'conversation_id' => other_conversation.id, 'account_id' => other_account.id } }
           ]
         }

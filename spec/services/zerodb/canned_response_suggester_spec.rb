@@ -266,7 +266,7 @@ RSpec.describe Zerodb::CannedResponseSuggester, type: :service do
 
       let(:search_results) do
         {
-          'results' => [
+          'vectors' => [
             {
               'id' => "canned_response_#{account.id}_#{canned_response_1.id}",
               'score' => 0.92,
@@ -409,7 +409,7 @@ RSpec.describe Zerodb::CannedResponseSuggester, type: :service do
           .to_return(status: 200, body: { embedding: query_vector }.to_json)
 
         stub_request(:post, "#{api_url}#{search_endpoint}")
-          .to_return(status: 200, body: { results: [], count: 0 }.to_json)
+          .to_return(status: 200, body: { vectors: [], total_count: 0 }.to_json)
       end
 
       it 'returns empty array' do
@@ -443,7 +443,7 @@ RSpec.describe Zerodb::CannedResponseSuggester, type: :service do
 
       let(:search_results) do
         {
-          'results' => [
+          'vectors' => [
             {
               'id' => "canned_response_#{account.id}_999",
               'score' => 0.92,

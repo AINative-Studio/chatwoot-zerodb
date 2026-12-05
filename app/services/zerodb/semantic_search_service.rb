@@ -182,9 +182,9 @@ module Zerodb
     # @param response [Hash] ZeroDB search response
     # @return [Array<Integer>] Ordered array of conversation IDs
     def extract_conversation_ids(response)
-      return [] unless response && response['results']
+      return [] unless response && response['vectors']
 
-      response['results'].map do |result|
+      response['vectors'].map do |result|
         result.dig('metadata', 'conversation_id')
       end.compact
     end
