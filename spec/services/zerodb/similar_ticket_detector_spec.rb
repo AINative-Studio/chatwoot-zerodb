@@ -57,7 +57,7 @@ RSpec.describe Zerodb::SimilarTicketDetector do
         create(:message, conversation: conversation, content: 'Test message', message_type: 'incoming')
 
         stub_request(:post, %r{https://api.ainative.studio/v1/public/.*/vectors/search})
-          .to_return(status: 200, body: { 'results' => [] }.to_json)
+          .to_return(status: 200, body: { 'vectors' => [] }.to_json)
 
         expect { service.find_similar(conversation) }.to raise_error(
           Zerodb::BaseService::ConfigurationError,
@@ -87,7 +87,7 @@ RSpec.describe Zerodb::SimilarTicketDetector do
 
     let(:zerodb_search_response) do
       {
-        'results' => [
+        'vectors' => [
           {
             'metadata' => { 'conversation_id' => conversation.id },
             'similarity_score' => 1.0 # Self - should be excluded
@@ -277,7 +277,7 @@ RSpec.describe Zerodb::SimilarTicketDetector do
 
     context 'when no similar conversations are found' do
       let(:empty_response) do
-        { 'results' => [{ 'metadata' => { 'conversation_id' => conversation.id }, 'similarity_score' => 1.0 }] }
+        { 'vectors' => [{ 'metadata' => { 'conversation_id' => conversation.id }, 'similarity_score' => 1.0 }] }
       end
 
       before do
@@ -346,7 +346,7 @@ RSpec.describe Zerodb::SimilarTicketDetector do
       create(:message, conversation: conversation2, content: 'Test message 2', message_type: 'incoming')
 
       stub_request(:post, %r{https://api.ainative.studio/v1/public/.*/vectors/search})
-        .to_return(status: 200, body: { 'results' => [] }.to_json)
+        .to_return(status: 200, body: { 'vectors' => [] }.to_json)
     end
 
     it 'returns hash with results for each conversation' do
@@ -378,7 +378,7 @@ RSpec.describe Zerodb::SimilarTicketDetector do
     before do
       create(:message, conversation: conversation, content: 'Test message', message_type: 'incoming')
       stub_request(:post, %r{https://api.ainative.studio/v1/public/.*/vectors/search})
-        .to_return(status: 200, body: { 'results' => [] }.to_json)
+        .to_return(status: 200, body: { 'vectors' => [] }.to_json)
     end
 
     it 'logs the start of similarity detection' do
@@ -409,7 +409,7 @@ RSpec.describe Zerodb::SimilarTicketDetector do
         create(:message, conversation: conversation, content: 'I need help', message_type: 'incoming')
 
         stub_request(:post, %r{https://api.ainative.studio/v1/public/.*/vectors/search})
-          .to_return(status: 200, body: { 'results' => [] }.to_json)
+          .to_return(status: 200, body: { 'vectors' => [] }.to_json)
       end
 
       it 'includes subject in embedding text' do
@@ -430,7 +430,7 @@ RSpec.describe Zerodb::SimilarTicketDetector do
         end
 
         stub_request(:post, %r{https://api.ainative.studio/v1/public/.*/vectors/search})
-          .to_return(status: 200, body: { 'results' => [] }.to_json)
+          .to_return(status: 200, body: { 'vectors' => [] }.to_json)
       end
 
       it 'limits messages to 20 for embedding' do
@@ -445,7 +445,7 @@ RSpec.describe Zerodb::SimilarTicketDetector do
     context 'when similarity scores are missing from response' do
       let(:response_without_scores) do
         {
-          'results' => [
+          'vectors' => [
             { 'metadata' => { 'conversation_id' => similar_conversation1.id } }
           ]
         }

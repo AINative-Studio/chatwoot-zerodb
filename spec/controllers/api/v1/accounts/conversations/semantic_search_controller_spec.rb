@@ -84,7 +84,7 @@ RSpec.describe 'Semantic Search API', type: :request do
     context 'when it is an authenticated user' do
       let(:zerodb_search_response) do
         {
-          'results' => [
+          'vectors' => [
             {
               'metadata' => {
                 'conversation_id' => conversation1.id,
@@ -234,7 +234,7 @@ RSpec.describe 'Semantic Search API', type: :request do
       it 'only returns conversations from the current account' do
         # Mock response that includes conversations from different accounts
         mixed_response = {
-          'results' => [
+          'vectors' => [
             {
               'metadata' => {
                 'conversation_id' => conversation1.id,
@@ -396,7 +396,7 @@ RSpec.describe 'Semantic Search API', type: :request do
         stub_request(:post, %r{https://api.ainative.studio/v1/public/.*/vectors/search})
           .to_return(
             status: 200,
-            body: { 'results' => [] }.to_json,
+            body: { 'vectors' => [] }.to_json,
             headers: { 'Content-Type' => 'application/json' }
           )
       end
@@ -419,7 +419,7 @@ RSpec.describe 'Semantic Search API', type: :request do
           .to_return(
             status: 200,
             body: {
-              'results' => [
+              'vectors' => [
                 { 'metadata' => {} }, # Missing conversation_id
                 { 'metadata' => { 'conversation_id' => conversation1.id } }
               ]
@@ -460,7 +460,7 @@ RSpec.describe 'Semantic Search API', type: :request do
         stub_request(:post, %r{https://api.ainative.studio/v1/public/.*/vectors/search})
           .to_return(
             status: 200,
-            body: { 'results' => [] }.to_json,
+            body: { 'vectors' => [] }.to_json,
             headers: { 'Content-Type' => 'application/json' }
           )
 
@@ -475,7 +475,7 @@ RSpec.describe 'Semantic Search API', type: :request do
         stub_request(:post, %r{https://api.ainative.studio/v1/public/.*/vectors/search})
           .to_return(
             status: 200,
-            body: { 'results' => [] }.to_json,
+            body: { 'vectors' => [] }.to_json,
             headers: { 'Content-Type' => 'application/json' }
           )
 
